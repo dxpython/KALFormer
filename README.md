@@ -38,7 +38,7 @@ KALFormer/
 ## ⚙️ Installation
 
 ```bash
-git clone https://github.com/yourname/KALFormer.git
+git clone https://github.com/dxpython/KALFormer.git
 cd KALFormer
 pip install -r requirements.txt
 ```
@@ -90,3 +90,4 @@ Metrics: **MSE, MAE, RMSE, MAPE**, with confidence intervals from **5 runs**.
 ![Performance](./images/Fig5.png)
 
 ![fig6](D:\KALFormer\KALFormer\images\fig6.png)
+
