@@ -1,0 +1,235 @@
+# ============================================
+# KALFormer Training Configuration File
+# ============================================
+
+# Project Information
+project:
+  name: "KALFormer Training"
+  version: "1.0.0"
+  description: "LSTM + Attention + KAN + Transformer Model Training Configuration"
+
+# Device Configuration
+device:
+  use_cuda: true  # Use GPU if available
+  cuda_device: 0  # Specify CUDA device ID
+
+# Data Configuration
+data:
+  # Input data files
+  data_loader_path: "data_loader.py"
+
+  # Data preprocessing
+  normalization:
+    enabled: true
+    method: "standardization"  # (x - mean) / std
+
+  # Sliding window parameters
+  window:
+    size: 10  # Window size for sliding windows
+
+  # Data dimensions
+  dimensions:
+    input_dim: 228   # Input feature dimension
+    output_dim: 228  # Output feature dimension
+    knowledge_dim: 50  # Knowledge data dimension
+
+# Model Architecture
+model:
+  name: "LSTM_Attention_KAN_Transformer"
+
+  # Model hyperparameters
+  architecture:
+    input_dim: 228
+    hidden_dim: 256
+    output_dim: 228
+    knowledge_dim: 50
+
+    # LSTM configuration
+    lstm:
+      num_layers: 2
+      bidirectional: false
+
+    # Transformer configuration
+    transformer:
+      num_layers: 2
+      num_heads: 8
+      d_model: 256  # Should match hidden_dim
+      d_ff: 1024    # Feed-forward dimension
+
+    # Regularization
+    dropout: 0.3
+
+# Training Configuration
+training:
+  # Training hyperparameters
+  epochs: 200
+  batch_size: 32
+  learning_rate: 0.001
+
+  # Optimizer settings
+  optimizer:
+    type: "AdamW"
+    weight_decay: 1.0e-5
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+
+  # Learning rate scheduler
+  scheduler:
+    type: "ReduceLROnPlateau"
+    mode: "min"
+    patience: 10
+    factor: 0.5
+    verbose: true
+    min_lr: 1.0e-6
+
+  # Loss function
+  criterion:
+    type: "SmoothL1Loss"
+    beta: 1.0  # Threshold for Huber loss
+
+  # Gradient clipping (optional)
+  gradient_clipping:
+    enabled: false
+    max_norm: 1.0
+
+# Metrics Configuration
+metrics:
+  # Metrics to compute during training
+  compute:
+    - "loss"
+    - "accuracy"
+    - "mse"
+    - "mae"
+
+  # Accuracy threshold
+  accuracy_threshold: 0.1  # |y_true - y_pred| < threshold
+
+  # Metrics to save
+  save_metrics: true
+  log_interval: 1  # Log every N epochs
+
+# Output Configuration
+output:
+  # Output directories
+  model_save_dir: "./checkpoints"
+  metrics_dir: "./metrics_plots"
+  log_dir: "./logs"
+
+  # Model checkpoint settings
+  checkpoint:
+    save_best: true
+    save_every_n_epochs: 50
+    metric_to_monitor: "loss"  # 'loss', 'mse', 'mae'
+    mode: "min"  # 'min' or 'max'
+
+  # Plot settings
+  plots:
+    save_format: "png"
+    dpi: 300
+    show_plots: true
+
+    # Metrics to plot
+    plot_metrics:
+      - "Loss"
+      - "Accuracy"
+      - "MSE"
+      - "MAE"
+
+    # Plot style
+    style:
+      figsize: [10, 6]
+      grid: true
+      title_fontsize: 14
+      label_fontsize: 12
+
+# Logging Configuration
+logging:
+  # Console logging
+  console:
+    enabled: true
+    level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+
+  # File logging
+  file:
+    enabled: true
+    level: "INFO"
+    filename: "training.log"
+
+  # Training progress
+  print_every_n_epochs: 1
+  print_batch_info: false
+
+# Experiment Tracking
+experiment:
+  # Experiment name and tags
+  name: "kalformer_experiment"
+  tags:
+    - "lstm"
+    - "attention"
+    - "kan"
+    - "transformer"
+
+  # Random seed for reproducibility
+  seed:
+    enabled: true
+    value: 42
+
+  # Save experiment configuration
+  save_config: true
+
+  # Track hyperparameters
+  track_hyperparameters: true
+
+# Validation Configuration (if applicable)
+validation:
+  enabled: false
+  split_ratio: 0.2  # Validation split ratio
+  shuffle: true
+
+  # Validation frequency
+  validate_every_n_epochs: 10
+
+  # Early stopping
+  early_stopping:
+    enabled: false
+    patience: 20
+    min_delta: 0.001
+    restore_best_weights: true
+
+# Data Augmentation (optional)
+augmentation:
+  enabled: false
+
+  # Augmentation techniques
+  techniques:
+    noise:
+      enabled: false
+      std: 0.01
+
+    scaling:
+      enabled: false
+      range: [0.9, 1.1]
+
+# Advanced Settings
+advanced:
+  # Mixed precision training
+  mixed_precision:
+    enabled: false
+    opt_level: "O1"
+
+  # Distributed training
+  distributed:
+    enabled: false
+    backend: "nccl"
+    world_size: 1
+
+  # Profiling
+  profiling:
+    enabled: false
+    output_dir: "./profiling"
+
+  # Debug mode
+  debug:
+    enabled: false
+    detect_anomaly: false
+    deterministic: false
