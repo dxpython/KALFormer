@@ -83,11 +83,12 @@ KALFormer is benchmarked against **baselines** (LSTM, Informer, Autoformer, FEDf
 Metrics: **MSE, MAE, RMSE, MAPE**, with confidence intervals from **5 runs**.
 
 
-![Performance](./images/Fig4(a).png)
+![Performance](./images/Figure3.png)
 
-![Performance](./images/Fig4(b).png)
+![Performance](./images/Figure4.png)
 
-![Performance](./images/Fig5.png)
+![Performance](./images/Figure5.png)
 
-![fig6](D:\KALFormer\KALFormer\images\fig6.png)
+
+
 
